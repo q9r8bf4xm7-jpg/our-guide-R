@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Our Guide">
+<meta name="theme-color" content="#FBEAF0">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%23FBEAF0'/%3E%3Ctext x='90' y='118' font-size='90' text-anchor='middle'%3E🌷%3C/text%3E%3C/svg%3E">
+<title>Rui & Jula</title>
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    margin: 0;
+    padding: env(safe-area-inset-top) 16px env(safe-area-inset-bottom);
+    background: #FDF6F0;
+    color: #2C2C2A;
+    max-width: 480px;
+    margin: 0 auto;
+    line-height: 1.6;
+  }
+  h1 { font-size: 22px; font-weight: 500; color: #993556; margin: 0 0 4px; }
+  .subtitle { font-size: 13px; color: #888780; font-style: italic; margin: 0; }
+  header { text-align: center; padding: 1.5rem 1rem 1rem; }
+  .emoji-lg { font-size: 32px; margin-bottom: 6px; }
+
+  /* Setup banner */
+  .setup-banner {
+    background: #FAEEDA;
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin-bottom: 12px;
+    font-size: 12px;
+    color: #633806;
+    line-height: 1.5;
+  }
+  .setup-banner strong { color: #412402; }
+  .setup-banner input {
+    width: 100%;
+    margin-top: 8px;
+    padding: 8px 10px;
+    border: 0.5px solid #BA7517;
+    border-radius: 8px;
+    font-size: 13px;
+    background: white;
+    font-family: inherit;
+  }
+  .setup-banner .row-btns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    margin-top: 8px;
+  }
+  .setup-banner button {
+    padding: 8px;
+    font-size: 12px;
+  }
+  .setup-banner .close-x {
+    float: right;
+    background: none;
+    border: none;
+    padding: 0;
+    color: #854F0B;
+    font-size: 16px;
+    cursor: pointer;
+  }
+
+  /* Traffic light */
+  .traffic { background: #FBEAF0; border-radius: 16px; padding: 14px; margin-bottom: 12px; }
+  .traffic-label { font-size: 13px; color: #72243E; text-align: center; font-weight: 500; margin: 0 0 10px; }
+  .traffic-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .traffic-btn { background: white; border: 2px solid transparent; border-radius: 12px; padding: 14px 4px; cursor: pointer; text-align: center; font-family: inherit; transition: all 0.2s; }
+  .traffic-btn .dot { font-size: 24px; display: block; }
+  .traffic-btn .lbl { font-size: 12px; font-weight: 500; margin-top: 4px; display: block; }
+  .traffic-btn .sub { font-size: 10px; opacity: 0.7; display: block; }
+  .traffic-btn.green { background: #EAF3DE; color: #27500A; }
+  .traffic-btn.yellow { background: #FAEEDA; color: #633806; }
+  .traffic-btn.red { background: #FCEBEB; color: #791F1F; }
+  .traffic-btn.green.active { border-color: #1D9E75; }
+  .traffic-btn.yellow.active { border-color: #EF9F27; }
+  .traffic-btn.red.active { border-color: #E24B4A; }
+  .traffic-msg { margin-top: 10px; font-size: 12px; text-align: center; color: #72243E; font-style: italic; min-height: 18px; }
+  .send-light {
+    display: none;
+    margin-top: 8px;
+    width: 100%;
+    padding: 9px;
+    background: white;
+    border: 0.5px solid #D4537E;
+    color: #72243E;
+    border-radius: 10px;
+    font-size: 12px;
+    font-family: inherit;
+    cursor: pointer;
+  }
+  .send-light.show { display: block; }
+
+  /* Accordion */
+  details { background: white; border: 0.5px solid rgba(0,0,0,0.08); border-radius: 14px; padding: 14px 16px; margin-bottom: 10px; }
+  summary { cursor: pointer; font-weight: 500; font-size: 15px; list-style: none; display: flex; align-items: center; gap: 10px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: '+'; margin-left: auto; color: #B4B2A9; font-size: 20px; font-weight: 300; }
+  details[open] > summary::after { content: '−'; }
+  .section-icon { font-size: 20px; }
+  .section-desc { margin: 10px 0 12px; font-size: 13px; color: #5F5E5A; line-height: 1.55; }
+
+  /* Weather chips */
+  .chip-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .chip { padding: 12px 8px; border-radius: 12px; font-size: 13px; cursor: pointer; text-align: center; border: 2px solid transparent; transition: all 0.2s; }
+  .chip.warm { background: #FAEEDA; color: #633806; }
+  .chip.cloud { background: #F1EFE8; color: #444441; }
+  .chip.cool { background: #E6F1FB; color: #0C447C; }
+  .chip.hot { background: #FAECE7; color: #712B13; }
+  .chip.calm { background: #EEEDFE; color: #3C3489; }
+  .chip.selected { border-color: #993556; }
+  .chip-msg { margin-top: 12px; font-size: 12px; color: #5F5E5A; text-align: center; font-style: italic; min-height: 18px; }
+  .send-row { margin-top: 10px; }
+
+  /* Body map */
+  .body-wrap { display: flex; gap: 14px; align-items: flex-start; }
+  .body-svg { flex-shrink: 0; width: 120px; }
+  .body-info { flex: 1; font-size: 12px; color: #5F5E5A; }
+  .body-info p { margin: 0 0 5px; }
+  .body-info .heading { font-weight: 500; color: #993556; margin-bottom: 6px; }
+  .body-pick { margin-top: 12px; padding: 10px 12px; background: #FBEAF0; border-radius: 10px; font-size: 12px; color: #72243E; display: none; }
+
+  /* Feelings layers — now broken into categories */
+  .feel-cat {
+    padding: 10px 12px;
+    border-radius: 10px;
+    margin-bottom: 8px;
+  }
+  .feel-cat.anger { background: #FAECE7; }
+  .feel-cat.fear { background: #EEEDFE; }
+  .feel-cat.sad { background: #E6F1FB; }
+  .feel-cat.shame { background: #FBEAF0; }
+  .feel-cat.overwhelm { background: #FAEEDA; }
+  .feel-cat-label {
+    margin: 0 0 6px;
+    font-size: 12px;
+    font-weight: 500;
+  }
+  .feel-cat.anger .feel-cat-label { color: #712B13; }
+  .feel-cat.fear .feel-cat-label { color: #3C3489; }
+  .feel-cat.sad .feel-cat-label { color: #0C447C; }
+  .feel-cat.shame .feel-cat-label { color: #72243E; }
+  .feel-cat.overwhelm .feel-cat-label { color: #633806; }
+  .feel-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+  .feel-tag {
+    background: white;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 11px;
+    cursor: pointer;
+    transition: all 0.15s;
+    border: 1.5px solid transparent;
+  }
+  .feel-cat.anger .feel-tag { color: #712B13; }
+  .feel-cat.fear .feel-tag { color: #3C3489; }
+  .feel-cat.sad .feel-tag { color: #0C447C; }
+  .feel-cat.shame .feel-tag { color: #72243E; }
+  .feel-cat.overwhelm .feel-tag { color: #633806; }
+  .feel-tag.picked { background: #2C2C2A; color: white !important; }
+  .layer-hint { margin: 10px 0 0; font-size: 11px; color: #888780; font-style: italic; text-align: center; }
+
+  /* Surface vs underneath divider */
+  .layer-header {
+    font-size: 11px;
+    color: #888780;
+    margin: 12px 0 6px;
+    text-align: center;
+    font-style: italic;
+    letter-spacing: 0.5px;
+  }
+
+  /* Needs */
+  .need-list { display: grid; grid-template-columns: 1fr; gap: 6px; }
+  .need {
+    background: #E1F5EE;
+    padding: 11px 14px;
+    border-radius: 10px;
+    font-size: 13px;
+    color: #085041;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: all 0.15s;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .need.picked {
+    background: #9FE1CB;
+    border-color: #1D9E75;
+  }
+  .need .check {
+    opacity: 0;
+    color: #1D9E75;
+    font-weight: 500;
+  }
+  .need.picked .check { opacity: 1; }
+
+  /* Timer */
+  .timer-display { font-size: 42px; font-weight: 500; text-align: center; color: #854F0B; margin: 14px 0; font-variant-numeric: tabular-nums; }
+  .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+  button { padding: 11px; border: 0.5px solid rgba(0,0,0,0.15); background: white; border-radius: 10px; font-family: inherit; font-size: 13px; cursor: pointer; color: #2C2C2A; }
+  button:active { transform: scale(0.97); }
+  button.primary { background: #FAEEDA; color: #633806; border-color: #BA7517; }
+  button.save { background: #E6F1FB; color: #0C447C; border-color: #378ADD; }
+  button.send-rui {
+    background: #FBEAF0;
+    color: #72243E;
+    border-color: #D4537E;
+    padding: 13px;
+    font-weight: 500;
+  }
+  .timer-hint { margin: 10px 0 0; font-size: 11px; color: #888780; font-style: italic; text-align: center; }
+
+  /* Notes */
+  .notes-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 10px; }
+  .notes-tabs button.active { background: #FBEAF0; color: #72243E; border-color: #D4537E; }
+  textarea { width: 100%; min-height: 130px; padding: 12px; font-size: 14px; box-sizing: border-box; font-family: inherit; border: 0.5px solid rgba(0,0,0,0.15); border-radius: 10px; resize: vertical; background: #FDFCFA; color: #2C2C2A; }
+  .save-status { font-size: 11px; color: #888780; text-align: center; margin-top: 6px; min-height: 14px; }
+
+  /* Ritual */
+  .ritual { background: #FBEAF0; border-radius: 14px; padding: 14px 16px; margin-top: 14px; margin-bottom: 12px; }
+  .ritual-title { margin: 0 0 8px; font-size: 13px; font-weight: 500; color: #993556; text-align: center; }
+  .ritual-msg { margin: 0; font-size: 12px; color: #72243E; line-height: 1.6; font-style: italic; text-align: center; }
+
+  footer { text-align: center; padding: 1rem; color: #B4B2A9; font-size: 11px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="emoji-lg">🌷</div>
+  <h1>rui & jula</h1>
+  <p class="subtitle">a soft place to land, together</p>
+</header>
+
+<!-- Setup banner: phone number entry, dismissible -->
+<div class="setup-banner" id="setup-banner" style="display: none;">
+  <button class="close-x" onclick="dismissSetup()">✕</button>
+  <strong>💌 one-time setup</strong><br>
+  add jula's number so you can send messages straight from this guide.
+  <input type="tel" id="rui-number-input" placeholder="e.g. +49 151 12345678" inputmode="tel">
+  <div class="row-btns">
+    <button onclick="saveRuiNumber()" class="save">save</button>
+    <button onclick="dismissSetup()">skip for now</button>
+  </div>
+</div>
+
+<!-- Traffic Light -->
+<div class="traffic">
+  <p class="traffic-label">where am i right now?</p>
+  <div class="traffic-grid">
+    <button class="traffic-btn green" onclick="setLight('green')" id="btn-green">
+      <span class="dot">🟢</span><span class="lbl">calm</span><span class="sub">open & here</span>
+    </button>
+    <button class="traffic-btn yellow" onclick="setLight('yellow')" id="btn-yellow">
+      <span class="dot">🟡</span><span class="lbl">tender</span><span class="sub">activated</span>
+    </button>
+    <button class="traffic-btn red" onclick="setLight('red')" id="btn-red">
+      <span class="dot">🔴</span><span class="lbl">flooded</span><span class="sub">need pause</span>
+    </button>
+  </div>
+  <div class="traffic-msg" id="light-msg"></div>
+  <button class="send-light" id="send-light-btn" onclick="sendLight()">💌 send this to jula</button>
+</div>
+
+<!-- Weather -->
+<details>
+  <summary><span class="section-icon">⛅</span><span>my internal weather</span></summary>
+  <p class="section-desc">instead of "how are you?" — try this. tap what fits closest.</p>
+  <div class="chip-grid">
+    <div class="chip warm" onclick="pickWeather(this, '☀️ sunny — calm, open, easy')">☀️ sunny</div>
+    <div class="chip cloud" onclick="pickWeather(this, '☁️ heavy clouds — weighed down, low')">☁️ heavy clouds</div>
+    <div class="chip cloud" onclick="pickWeather(this, '🌫️ foggy — unclear, disconnected, numb')">🌫️ foggy</div>
+    <div class="chip cool" onclick="pickWeather(this, '⛈️ thunderstorm — angry, intense, electric')">⛈️ thunderstorm</div>
+    <div class="chip warm" onclick="pickWeather(this, '💨 windy — restless, scattered, unsteady')">💨 windy</div>
+    <div class="chip hot" onclick="pickWeather(this, '🥵 humid — irritable, stuck, restless')">🥵 humid</div>
+    <div class="chip cool" onclick="pickWeather(this, '🧊 icy — shut down, distant, cold')">🧊 icy</div>
+    <div class="chip calm" onclick="pickWeather(this, '🌙 calm evening — quiet, content, soft')">🌙 calm evening</div>
+  </div>
+  <div class="chip-msg" id="weather-pick"></div>
+  <div class="send-row" id="weather-send-row" style="display: none;">
+    <button class="send-rui" onclick="sendWeather()" style="width: 100%;">💌 send to jula</button>
+  </div>
+</details>
+
+<!-- Body Map -->
+<details>
+  <summary><span class="section-icon">🫀</span><span>where do i feel it?</span></summary>
+  <p class="section-desc">tap a body part. "my chest is tight" is easier to soften than "i'm angry".</p>
+  <div class="body-wrap">
+    <svg class="body-svg" viewBox="0 0 120 200" role="img" aria-label="Body map">
+      <ellipse cx="60" cy="25" rx="18" ry="22" fill="#FBEAF0" stroke="#D4537E" stroke-width="1"/>
+      <ellipse cx="60" cy="42" rx="14" ry="6" fill="#F4C0D1" stroke="#D4537E" stroke-width="1" style="cursor: pointer;" onclick="pickBody('jaw', 'clenching, holding back')"/>
+      <text x="60" y="44" text-anchor="middle" font-size="6" fill="#72243E" style="pointer-events: none;">jaw</text>
+      <rect x="54" y="48" width="12" height="10" rx="3" fill="#F4C0D1" stroke="#D4537E" stroke-width="1" style="cursor: pointer;" onclick="pickBody('throat', 'tight, lumpy, hard to speak')"/>
+      <text x="60" y="56" text-anchor="middle" font-size="5" fill="#72243E" style="pointer-events: none;">throat</text>
+      <rect x="30" y="58" width="60" height="12" rx="6" fill="#F4C0D1" stroke="#D4537E" stroke-width="1" style="cursor: pointer;" onclick="pickBody('shoulders', 'tense, heavy, raised')"/>
+      <text x="60" y="67" text-anchor="middle" font-size="6" fill="#72243E" style="pointer-events: none;">shoulders</text>
+      <rect x="36" y="72" width="48" height="34" rx="8" fill="#F4C0D1" stroke="#D4537E" stroke-width="1" style="cursor: pointer;" onclick="pickBody('chest', 'hot, pressure, fluttery, hollow')"/>
+      <text x="60" y="92" text-anchor="middle" font-size="7" fill="#72243E" style="pointer-events: none;">chest</text>
+      <rect x="40" y="108" width="40" height="30" rx="6" fill="#F4C0D1" stroke="#D4537E" stroke-width="1" style="cursor: pointer;" onclick="pickBody('stomach', 'knotted, sinking, churning, butterflies')"/>
+      <text x="60" y="125" text-anchor="middle" font-size="7" fill="#72243E" style="pointer-events: none;">stomach</text>
+      <rect x="20" y="72" width="10" height="50" rx="5" fill="#FBEAF0" stroke="#D4537E" stroke-width="1"/>
+      <rect x="90" y="72" width="10" height="50" rx="5" fill="#FBEAF0" stroke="#D4537E" stroke-width="1"/>
+      <circle cx="25" cy="128" r="6" fill="#F4C0D1" stroke="#D4537E" stroke-width="1" style="cursor: pointer;" onclick="pickBody('hands', 'buzzing, shaky, clenched, cold')"/>
+      <circle cx="95" cy="128" r="6" fill="#F4C0D1" stroke="#D4537E" stroke-width="1" style="cursor: pointer;" onclick="pickBody('hands', 'buzzing, shaky, clenched, cold')"/>
+      <rect x="46" y="140" width="12" height="50" rx="6" fill="#FBEAF0" stroke="#D4537E" stroke-width="1"/>
+      <rect x="62" y="140" width="12" height="50" rx="6" fill="#FBEAF0" stroke="#D4537E" stroke-width="1"/>
+    </svg>
+    <div class="body-info">
+      <p class="heading">sensations to name:</p>
+      <p>• tightness, pressure</p>
+      <p>• heat, buzzing</p>
+      <p>• sinking, hollow</p>
+      <p>• fluttering, shaky</p>
+      <p>• cold, numb</p>
+    </div>
+  </div>
+  <div class="body-pick" id="body-pick"></div>
+</details>
+
+<!-- Feelings Menu — expanded -->
+<details>
+  <summary><span class="section-icon">🎨</span><span>feelings menu</span></summary>
+  <p class="section-desc">tap any that fit. surface feelings (anger, irritation) often cover deeper ones (fear, sadness, shame). naming the underneath is where it softens.</p>
+
+  <div class="layer-header">— on the surface —</div>
+
+  <div class="feel-cat anger">
+    <p class="feel-cat-label">🔥 anger / irritation</p>
+    <div class="feel-tags">
+      <span class="feel-tag" onclick="toggleFeel(this)">annoyed</span>
+      <span class="feel-tag" onclick="toggleFeel(this)">irritated</span>
+      <span class="feel-tag" onclick="toggleFeel(this)">frustrated</span>
+      <span class="feel-tag" onclick="toggleFeel(this)">furious</span>
+      <span class="feel-tag" onclick="toggleFeel(this)">resentful</span>
+      <span class="feel-tag" onclick="toggleFeel(this)">defensive</span>
+      <span class="feel-tag" onclick="toggleFeel(this)">snappy</span>
+      <span class="feel-tag" onclick="toggleFeel(this)">bitter</span>
+      <span class="feel-tag" onclick="toggleFeel(this)">cold</span>
+      <span class="feel-tag" onclick="toggleFeel(this)">withdrawn</span>
+    </div>
+  </div>
+
+  <div class="layer-header">— underneath —</div>
+
+  <div class="feel-cat fear">
+    <p class="feel-cat-label">💜 fear / anxiety</p>
+    <div class="feel-tags">
+      <span class="feel-tag" onclick="toggleFeel(this)">scared</span>
+      <span class="feel-tag" onclick="toggleFeel(this)">anxious</span>
+      <span class="feel-tag" onclick="toggleFeel(this)">nervous</span>
+      <span class="feel-tag" onclick="toggleFeel(this)">worried</span>
+      <span class="feel-tag" onclick="toggleFeel(this)">panicky</span>
+      <span class="feel-tag" onclick="toggleFeel(this)">on edge</span>
+      <span class="feel-tag" onclick="toggleFeel(this)">unsafe</span>
+      <span class="feel-tag" onclick="toggleFeel(this)">afraid you'll leave</span>
+      <span class="feel-tag" onclick="toggleFeel(this)">afraid of disappointing</span>
+      <span class="feel-tag" onclick="toggleFeel(this)">vulnerable</span>
+      <span class="feel-tag" onclick="toggleFeel(this)">helpless</span>
+      <span class="feel-tag" onclick="toggleFeel(this)">trapped</span>
+    </div>
+  </div>
+
+  <div class="feel-cat sad">
+    <p class="feel-cat-label">💙 sadness / hurt</p>
+    <div class="feel-tags">
+      <span class="feel-tag" onclick="toggleFeel(this)">sad</span>
+      <span class="feel-tag" onclick="toggleFeel(this)">hurt</span>
+      <span class="feel-tag" onclick="toggleFeel(this)">disappointed</span>
+      <span class="feel-tag" onclick="toggleFeel(this)">lonely</span>
+      <span class="feel-tag" onclick="toggleFeel(this)">unloved</span>
+      <span class="feel-tag" onclick="toggleFeel(this)">unseen</span>
+      <span class="feel-tag" onclick="toggleFeel(this)">unimportant</span>
+      <span class="feel-tag" onclick="toggleFeel(this)">abandoned</span>
+      <span class="feel-tag" onclick="toggleFeel(this)">misunderstood</span>
+      <span class="feel-tag" onclick="toggleFeel(this)">heartbroken</span>
+      <span class="feel-tag" onclick="toggleFeel(this)">grieving</span>
+      <span class="feel-tag" onclick="toggleFeel(this)">tender</span>
+    </div>
+  </div>
+
+  <div class="feel-cat shame">
+    <p class="feel-cat-label">🌸 shame / inadequacy</p>
+    <div class="feel-tags">
+      <span class="feel-tag" onclick="toggleFeel(this)">ashamed</span>
+      <span class="feel-tag" onclick="toggleFeel(this)">embarrassed</span>
+      <span class="feel-tag" onclick="toggleFeel(this)">guilty</span>
+      <span class="feel-tag" onclick="toggleFeel(this)">insecure</span>
+      <span class="feel-tag" onclick="toggleFeel(this)">not enough</span>
+      <span class="feel-tag" onclick="toggleFeel(this)">rejected</span>
+      <span class="feel-tag" onclick="toggleFeel(this)">small</span>
+      <span class="feel-tag" onclick="toggleFeel(this)">stupid</span>
+      <span class="feel-tag" onclick="toggleFeel(this)">exposed</span>
+      <span class="feel-tag" onclick="toggleFeel(this)">unworthy</span>
+    </div>
+  </div>
+
+  <div class="feel-cat overwhelm">
+    <p class="feel-cat-label">🌊 overwhelm / exhaustion</p>
+    <div class="feel-tags">
+      <span class="feel-tag" onclick="toggleFeel(this)">overwhelmed</span>
+      <span class="feel-tag" onclick="toggleFeel(this)">flooded</span>
+      <span class="feel-tag" onclick="toggleFeel(this)">tired</span>
+      <span class="feel-tag" onclick="toggleFeel(this)">drained</span>
+      <span class="feel-tag" onclick="toggleFeel(this)">depleted</span>
+      <span class="feel-tag" onclick="toggleFeel(this)">numb</span>
+      <span class="feel-tag" onclick="toggleFeel(this)">scattered</span>
+      <span class="feel-tag" onclick="toggleFeel(this)">shut down</span>
+      <span class="feel-tag" onclick="toggleFeel(this)">touched out</span>
+      <span class="feel-tag" onclick="toggleFeel(this)">over capacity</span>
+    </div>
+  </div>
+
+  <p class="layer-hint">try: "on the surface i feel ___, and underneath it's ___"</p>
+  <button class="send-rui" onclick="sendFeelings()" style="width: 100%; margin-top: 10px;">💌 send selected to jula</button>
+</details>
+
+<!-- Needs -->
+<details>
+  <summary><span class="section-icon">🫶</span><span>what i need right now</span></summary>
+  <p class="section-desc">tap any that fit. then send them — you don't have to find the words out loud.</p>
+  <div class="need-list">
+    <div class="need" onclick="this.classList.toggle('picked')"><span>💗 i need reassurance</span><span class="check">✓</span></div>
+    <div class="need" onclick="this.classList.toggle('picked')"><span>⏸️ i need 10 minutes alone</span><span class="check">✓</span></div>
+    <div class="need" onclick="this.classList.toggle('picked')"><span>🤗 i need physical comfort (a hug)</span><span class="check">✓</span></div>
+    <div class="need" onclick="this.classList.toggle('picked')"><span>🗣️ i need to finish my thought</span><span class="check">✓</span></div>
+    <div class="need" onclick="this.classList.toggle('picked')"><span>🌱 please assume i meant well</span><span class="check">✓</span></div>
+    <div class="need" onclick="this.classList.toggle('picked')"><span>👂 i just need to be heard</span><span class="check">✓</span></div>
+    <div class="need" onclick="this.classList.toggle('picked')"><span>💧 water / snack / fresh air</span><span class="check">✓</span></div>
+    <div class="need" onclick="this.classList.toggle('picked')"><span>🌙 let's pause until tomorrow</span><span class="check">✓</span></div>
+    <div class="need" onclick="this.classList.toggle('picked')"><span>💌 i need a kind word</span><span class="check">✓</span></div>
+    <div class="need" onclick="this.classList.toggle('picked')"><span>🛋️ i need quiet company (no talking)</span><span class="check">✓</span></div>
+  </div>
+  <div class="btn-row" style="margin-top: 12px;">
+    <button class="send-rui" onclick="sendNeeds()">💌 send to jula</button>
+    <button onclick="clearNeeds()">clear all</button>
+  </div>
+</details>
+
+<!-- Pause Timer -->
+<details>
+  <summary><span class="section-icon">⏳</span><span>pause timer</span></summary>
+  <p class="section-desc">when one of you is at 🔴 red, a real pause helps. the body needs ~20 minutes to settle.</p>
+  <div class="timer-display" id="timer-display">20:00</div>
+  <div class="btn-row">
+    <button onclick="setTimer(10)">10 min</button>
+    <button onclick="setTimer(20)">20 min</button>
+  </div>
+  <div class="btn-row">
+    <button class="primary" onclick="startTimer()" id="timer-start">▶ start pause</button>
+    <button onclick="resetTimer()">↺ reset</button>
+  </div>
+  <p class="timer-hint">come back gently. you don't have to solve it right away.</p>
+</details>
+
+<!-- Notes -->
+<details>
+  <summary><span class="section-icon">📓</span><span>private notes</span></summary>
+  <p class="section-desc">a little space for each of you. saved on this device only.</p>
+  <div class="notes-tabs">
+    <button onclick="switchNotes('rui')" id="tab-rui" class="active">🌿 rui's notes</button>
+    <button onclick="switchNotes('jula')" id="tab-jula">🌸 jula's notes</button>
+  </div>
+  <textarea id="notes-area" placeholder="what set me off... what i wish i'd said... patterns i'm noticing..."></textarea>
+  <div class="btn-row" style="margin-top: 8px;">
+    <button class="save" onclick="saveNotes()">💾 save</button>
+    <button onclick="clearNotes()">clear</button>
+  </div>
+  <div class="save-status" id="save-status"></div>
+</details>
+
+<!-- Ritual -->
+<div class="ritual">
+  <p class="ritual-title">🌷 a soft reminder</p>
+  <p class="ritual-msg">we're on the same team. the storm passes. coming back to each other is the whole practice.</p>
+</div>
+
+<footer>made with love · saved on this device</footer>
+
+<script>
+  let currentUser = 'rui';
+  let timerSeconds = 20 * 60;
+  let timerInterval = null;
+  let timerRunning = false;
+  let currentLight = null;
+  let currentWeather = null;
+
+  // ── Rui's number ──
+  function getPartnerNumber() {
+    try { return localStorage.getItem('jula_number') || ''; } catch (e) { return ''; }
+  }
+  function saveRuiNumber() {
+    const v = document.getElementById('rui-number-input').value.trim();
+    if (v) {
+      try { localStorage.setItem('jula_number', v); } catch (e) {}
+    }
+    document.getElementById('setup-banner').style.display = 'none';
+  }
+  function dismissSetup() {
+    document.getElementById('setup-banner').style.display = 'none';
+    try { localStorage.setItem('setup_dismissed', '1'); } catch (e) {}
+  }
+  function checkSetup() {
+    try {
+      const dismissed = localStorage.getItem('setup_dismissed');
+      const number = localStorage.getItem('jula_number');
+      if (!dismissed && !number) {
+        document.getElementById('setup-banner').style.display = 'block';
+      }
+    } catch (e) {}
+  }
+
+  // ── Send via Messages (sms:) ──
+  function sendToPartner(body) {
+    const num = getPartnerNumber();
+    const encoded = encodeURIComponent(body);
+    if (num) {
+      // iOS uses & after number, most reliable format
+      window.location.href = 'sms:' + num + '&body=' + encoded;
+    } else {
+      // No number saved — open Messages without recipient
+      window.location.href = 'sms:&body=' + encoded;
+    }
+  }
+
+  // ── Traffic Light ──
+  function setLight(color) {
+    ['green', 'yellow', 'red'].forEach(c => {
+      document.getElementById('btn-' + c).classList.remove('active');
+    });
+    document.getElementById('btn-' + color).classList.add('active');
+    currentLight = color;
+    const msgs = {
+      green: '"i\'m here, i can listen." 💚',
+      yellow: '"i\'m getting tender — please go gentle." 💛',
+      red: '"i\'m flooded — i need to pause." ❤️'
+    };
+    document.getElementById('light-msg').textContent = msgs[color];
+    document.getElementById('send-light-btn').classList.add('show');
+  }
+  function sendLight() {
+    if (!currentLight) return;
+    const messages = {
+      green: '🟢 i\'m at green right now — calm, open, here. ready to listen if you want to talk 🌿',
+      yellow: '🟡 i\'m at yellow right now — feeling tender and a bit activated. could you go gentle with me? 🌿',
+      red: '🔴 i\'m at red right now — i\'m flooded and need a pause. not pulling away from us, just need ~20 min to settle 🌿'
+    };
+    sendToPartner(messages[currentLight]);
+  }
+
+  // ── Weather ──
+  function pickWeather(el, msg) {
+    document.querySelectorAll('.chip').forEach(c => c.classList.remove('selected'));
+    el.classList.add('selected');
+    currentWeather = msg;
+    document.getElementById('weather-pick').textContent = msg;
+    document.getElementById('weather-send-row').style.display = 'block';
+  }
+  function sendWeather() {
+    if (!currentWeather) return;
+    sendToPartner('my internal weather right now: ' + currentWeather + ' 🌿');
+  }
+
+  // ── Body ──
+  function pickBody(part, sensations) {
+    const el = document.getElementById('body-pick');
+    el.style.display = 'block';
+    el.innerHTML = '<strong>' + part + ':</strong> ' + sensations;
+  }
+
+  // ── Feelings ──
+  function toggleFeel(el) {
+    el.classList.toggle('picked');
+  }
+  function sendFeelings() {
+    const picked = document.querySelectorAll('.feel-tag.picked');
+    if (picked.length === 0) {
+      alert('tap a few feelings first 🌿');
+      return;
+    }
+    // Group by category
+    const cats = { anger: [], fear: [], sad: [], shame: [], overwhelm: [] };
+    const catLabels = {
+      anger: '🔥 on the surface',
+      fear: '💜 fear',
+      sad: '💙 sadness',
+      shame: '🌸 shame',
+      overwhelm: '🌊 overwhelm'
+    };
+    picked.forEach(tag => {
+      const cat = tag.closest('.feel-cat');
+      ['anger', 'fear', 'sad', 'shame', 'overwhelm'].forEach(c => {
+        if (cat.classList.contains(c)) cats[c].push(tag.textContent);
+      });
+    });
+    let msg = 'what i\'m feeling right now:\n\n';
+    Object.keys(cats).forEach(c => {
+      if (cats[c].length > 0) {
+        msg += catLabels[c] + ': ' + cats[c].join(', ') + '\n';
+      }
+    });
+    msg += '\n🌿';
+    sendToPartner(msg);
+  }
+
+  // ── Needs ──
+  function sendNeeds() {
+    const picked = document.querySelectorAll('.need.picked span:first-child');
+    if (picked.length === 0) {
+      alert('tap a few needs first 🌿');
+      return;
+    }
+    let msg = 'what i need right now:\n\n';
+    picked.forEach(p => { msg += '• ' + p.textContent + '\n'; });
+    msg += '\nthank you for hearing me 🌿';
+    sendToPartner(msg);
+  }
+  function clearNeeds() {
+    document.querySelectorAll('.need').forEach(n => n.classList.remove('picked'));
+  }
+
+  // ── Timer ──
+  function setTimer(min) {
+    if (timerRunning) return;
+    timerSeconds = min * 60;
+    updateTimerDisplay();
+  }
+  function updateTimerDisplay() {
+    const m = Math.floor(timerSeconds / 60);
+    const s = timerSeconds % 60;
+    document.getElementById('timer-display').textContent = m + ':' + String(s).padStart(2, '0');
+  }
+  function startTimer() {
+    if (timerRunning) {
+      clearInterval(timerInterval);
+      timerRunning = false;
+      document.getElementById('timer-start').innerHTML = '▶ resume';
+      return;
+    }
+    timerRunning = true;
+    document.getElementById('timer-start').innerHTML = '⏸ pause';
+    timerInterval = setInterval(() => {
+      timerSeconds--;
+      updateTimerDisplay();
+      if (timerSeconds <= 0) {
+        clearInterval(timerInterval);
+        timerRunning = false;
+        document.getElementById('timer-display').textContent = '🌷 ready';
+        document.getElementById('timer-start').innerHTML = '▶ start pause';
+        if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
+      }
+    }, 1000);
+  }
+  function resetTimer() {
+    clearInterval(timerInterval);
+    timerRunning = false;
+    timerSeconds = 20 * 60;
+    updateTimerDisplay();
+    document.getElementById('timer-start').innerHTML = '▶ start pause';
+  }
+
+  // ── Notes ──
+  function loadNotes() {
+    try {
+      const saved = localStorage.getItem('notes_' + currentUser);
+      document.getElementById('notes-area').value = saved || '';
+    } catch (e) {
+      document.getElementById('notes-area').value = '';
+    }
+  }
+  function switchNotes(user) {
+    currentUser = user;
+    document.getElementById('tab-jula').classList.toggle('active', user === 'jula');
+    document.getElementById('tab-rui').classList.toggle('active', user === 'rui');
+    loadNotes();
+  }
+  function saveNotes() {
+    const text = document.getElementById('notes-area').value;
+    try {
+      localStorage.setItem('notes_' + currentUser, text);
+      const s = document.getElementById('save-status');
+      s.textContent = '✓ saved';
+      setTimeout(() => { s.textContent = ''; }, 2000);
+    } catch (e) {
+      document.getElementById('save-status').textContent = 'couldn\'t save';
+    }
+  }
+  function clearNotes() {
+    if (confirm('clear these notes?')) {
+      document.getElementById('notes-area').value = '';
+      localStorage.removeItem('notes_' + currentUser);
+    }
+  }
+
+  checkSetup();
+  loadNotes();
+</script>
+
+</body>
+</html>
